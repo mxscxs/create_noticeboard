@@ -18,11 +18,11 @@ app.get('/', (req,res) => {
 });
 
 //뷰 엔진 설정
-app.set('view engin', 'ejs');
+app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 //정적 파일 서비스 설정
-app.use(express.static(path.join(__dirname, 'pubilc')));
+app.use(express.static(path.join(__dirname, 'public')));
  
 //바디파서
 app.use(express.json()); //application/json 파싱
