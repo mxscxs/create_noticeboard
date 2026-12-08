@@ -80,7 +80,6 @@ router.route('/login') // /users/login으로 접속
         console.error('select 쿼리 실행 오류 발생: ', err);
         return res.status(400).send('쿼리 실행 오류');
     }
-
 });
 
 //세션에 로그인 정보가 있는지 확인라는 라우팅
