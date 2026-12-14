@@ -19,10 +19,10 @@
             let row = rows[i];
         %>
         <tr>
-            <td><%= row.idc %></td>
+            <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href ="/board/view/<%row.idx %>"></a><%= row.title %></td>
-            <td><%= row.reg_data %></td>
+            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
+            <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
         <% } %>
@@ -38,10 +38,10 @@
                     <a href = "/board/list/<%=prev%>">[이전]</a>
                 <% } %>
             </td>
-            <td></td> 
+            <td></td> <!-- 실제 숫자 페이징 또는 글쓰기 버튼-->
             <td width="33%">
                 <% if(next < totalPage) { %>
-                    <a href = "/board/list/<%=next%>">[다음]</a>
+                <a href = "/board/list/<%=next%>">[다음]</a>
                 <% } %>
             </td>
         </tr>
