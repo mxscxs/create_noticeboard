@@ -86,6 +86,10 @@ router.route('/view/:idx')
     }
 
     try{
+        //조회수 1 올리기
+        let hitSql = `update board set hit = hit + 1 where idx = ${idx}`;
+        await dbConn.query(hitSql);
+
         //해당 글 불러오기
         let sql = `select * from board where idx = ${idx}`;
         let [rows] = await dbConn.query(sql);
@@ -129,7 +133,7 @@ router.route('/edit/:idx') //form만 받음
     }
 
     //db 연결
-    let dbConn = requite('../db/dbConnect');
+    let dbConn = require('../db/dbConnect');
 
     try{
         //글 수정 쿼리
@@ -155,7 +159,7 @@ router.route('/del/:idx')
     let dbConn = require('../db/dbConnect');
     
     try{
-        let sql = `delete from where idx = ${idx}`;
+        let sql = `delete from board where idx = ${idx}`;
         let [results] = await dbConn.query(sql)
         return res.render('del_res', {error: false})
     } catch(err) {
