@@ -157,8 +157,11 @@ router.route('/edit/:idx') //form만 받음
     //글 작성자만 수정 가능
     try {
         let sql = `select userid from board where idx = ${idx}`;
-        let [check] = await dbConn.quety(sql);
+        let [check] = await dbConn.query(sql);
         if (check.length == 0) {
+            return res.status(400).send('글이 존재하지 않습니다.');
+        }
+        if (check[0].userid != req.session.userid) {
             return res.status(403).send('글 작성자만 수정 가능합니다.');
         }
     }catch (err) {
@@ -181,6 +184,10 @@ router.route('/edit/:idx') //form만 받음
 router.route('/del/:idx')
 .get(async (req, res)=>{ //글 삭제 확인 page
     let idx = req.params.idx;
+
+    //db 연결
+    let dbConn = require('../db/dbConnect');
+
     //글 작성자만 삭제할 수 있다
     try{
         let sql = `select userid from board where idx = ${idx}`;
@@ -211,7 +218,7 @@ router.route('/del/:idx')
             return res.status(403).send('글 작성자만 삭제 가능합니다.')
         }
     } catch (err) {
-        console.error('작성자 확인 오류:, err');
+        console.error('작성자 확인 오류:', err);
             return res.render('del_res', {error: true});
     }
 
