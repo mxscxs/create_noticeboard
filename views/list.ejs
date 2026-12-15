@@ -3,6 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #f4faff;      
+            font-family: '맑은 고딕', 'Malgun Gothic', sans-serif;
+            margin: 0;
+            padding: 24px 32px 60px 32px;
+        }
+
+        h1 { margin: 6px 0 18px 0; }
+
+        div[align=right] { margin-bottom: 6px; }
+
+        table { border-collapse: separate; border-spacing: 0 6px; }
+        td { padding: 6px 10px; font-size: 16px; vertical-align: middle; }
+
+        th { padding: 4px 10px; font-size: 15px; text-align: center; }
+
+        a[href="/users/logout"],
+        a[href="/board/write"],
+        a[href^="/board/list/"] {
+            font-family: inherit;
+            font-size: 16px;
+            padding: 7px 16px;
+            border: 1px solid lightgray;
+            border-radius: 10px;
+            background-color: white;
+            color: black;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        a[href="/users/logout"]:hover,
+        a[href="/board/write"]:hover,
+        a[href^="/board/list/"]:hover {
+            background-color: whitesmoke;
+        }
+
+        table.list { border-spacing: 0 8px; width: 100%; }
+        table.list td {
+            background-color: white;
+            border-top: 1px solid gainsboro;
+            border-bottom: 1px solid gainsboro;
+            padding: 11px 14px;
+        }
+        table.list td:first-child {
+            border-left: 1px solid gainsboro;
+            border-radius: 12px 0 0 12px;
+            text-align: center;
+            color: gray;
+            width: 60px;
+        }
+        table.list td:last-child {
+            border-right: 1px solid gainsboro;
+            border-radius: 0 12px 12px 0;
+            text-align: center;
+            width: 70px;
+        }
+        table.list td a { color: black; text-decoration: none; }
+        table.list td a:hover { text-decoration: underline; }
+
+        td[align=center] a[href^="/board/list/"] {
+            padding: 0 7px;
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            color: black;
+            text-decoration: underline;
+        }
+        td[align=center] a[href^="/board/list/"]:hover { background-color: transparent; }
+        td b { padding: 0 7px; }
+    </style>
+
     <title>게시판</title>
 </head>
 <body>

@@ -3,6 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #f4faff;     
+            font-family: '맑은 고딕', 'Malgun Gothic', sans-serif;
+            margin: 0;
+            padding: 24px 32px 60px 32px;
+        }
+
+        h1 { margin: 6px 0 18px 0; }
+
+        h2 { margin: 30px 0 10px 0; font-size: 22px; }
+
+        div[align=right] { margin-bottom: 6px; }
+
+        table { border-collapse: separate; border-spacing: 0 6px; }
+        td { padding: 6px 10px; font-size: 16px; vertical-align: middle; }
+
+        input[type=submit],
+        a[href="/users/logout"],
+        a[href^="/board/edit/"],
+        a[href^="/board/del/"],
+        a[href^="/board/list/"] {
+            font-family: inherit;
+            font-size: 16px;
+            padding: 7px 16px;
+            border: 1px solid lightgray;
+            border-radius: 10px;
+            background-color: white;
+            color: black;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+        input[type=submit]:hover,
+        a[href="/users/logout"]:hover,
+        a[href^="/board/edit/"]:hover,
+        a[href^="/board/del/"]:hover,
+        a[href^="/board/list/"]:hover {
+            background-color: whitesmoke;
+        }
+
+        form[name=cdel] input[type=submit] {
+            background-color: tomato;
+            border-color: indianred;
+            color: white;
+            padding: 4px 12px;
+            font-size: 14px;
+        }
+        form[name=cdel] input[type=submit]:hover { background-color: indianred; }
+
+        h2 + table td {
+            background-color: white;
+            border-top: 1px solid gainsboro;
+            border-bottom: 1px solid gainsboro;
+            padding: 10px 14px;
+        }
+        h2 + table td:first-child {
+            border-left: 1px solid gainsboro;
+            border-radius: 12px 0 0 12px;
+            color: dimgray;
+        }
+        h2 + table td:last-child {
+            border-right: 1px solid gainsboro;
+            border-radius: 0 12px 12px 0;
+        }
+    </style>
+
     <title>글보기</title>
 </head>
 <body>
@@ -62,7 +129,7 @@
                 <td>
                     <% if(comment.userid == userid) { %>
 
-                    <form name="cdel" action="/board/comment/del/<%= comment.idx %>" method="post">
+                    <form name="comment del action="/board/comment/del/<%= comment.idx %>" method="post">
                         <input type="hidden" name="page" value="<%= page %>">
                         <input type="submit" value="삭제">
                     </form>
