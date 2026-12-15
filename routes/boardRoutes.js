@@ -153,6 +153,7 @@ router.route('/del/:idx')
 
     // db 연결
     let dbConn = require('../db/dbConnect');
+    
     try{
         let sql = `delete from where idx = ${idx}`;
         let [results] = await dbConn.query(sql)
