@@ -29,7 +29,10 @@
                 <!-- html 출력 %= 대신 %- 사용-->
                 <td><%- row.content %></td>
             </tr>
+            </table>
+            
             <table>
+                <% if(row.userid == userid) { %>
                 <tr>
                     <td>
                         <a href="/board/edit/<%=row.idx%>">[수정]</a>
@@ -38,26 +41,12 @@
                         <a href="/board/del/<%=row.idx%>">[삭제]</a>
                     </td>
                 </tr>
+                <% } %>
                 <tr>
                     <td colspan="2">
-                        <a href="/board/list>글목록</a>
+                        <a href="/board/list/<%=page%>">글목록</a>
                     </td>
                 </tr>
-        </table>
-        <table>
-            <tr>
-                <td>
-                    <a href ="/board/edit/<%=row.idx%>">[수정]</a>
-                </td>
-                <td>
-                    <a href ="/board/edit/<%=row.idx%>">[삭제]</a>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="2">
-                    <a href="/board/list">글목록</a>
-                </td> 
-            </tr>
         </table>
 </body>
 </html>
