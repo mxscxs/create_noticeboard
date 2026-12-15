@@ -87,7 +87,7 @@ router.route('/view/:idx')
     //글번호 파라키터 받기
     let idx = req.params.idx;
 
-    //어느 쪽 목록에서 왔는지 받기 (글목록으로 돌아갈 때 쓴다)
+    //몇 번 쪽수인지 기억 (이후 다시 돌아가게 만듬)
     let page = Number.parseInt(req.query.page, 10);
     if (!Number.isInteger(page) || page < 0) page = 0;
 
