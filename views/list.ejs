@@ -6,7 +6,10 @@
     <title>게시판</title>
 </head>
 <body>
+    <!-- 상단 바 구현-->
+     <div align="right"><%= name %>님 &nbsp; <a href="/users/logout">[로그아웃]</a></div>
     <h1>게시판</h1>
+    <div align="right"><a href="/board/write">[글쓰기]</a>/div>
     <table>
         <tr>
             <th>번호</th>
@@ -30,6 +33,9 @@
     <%
         let prev = Number(page)-1;
         let next = Number(page)+1;
+        let dice = 5; 
+        let start = Math.floor(page/dice) * dice;
+        let end = Math.floor(start+dice, totalPage);
     %>
     <table>
         <tr>
@@ -38,7 +44,15 @@
                     <a href = "/board/list/<%=prev%>">[이전]</a>
                 <% } %>
             </td>
-            <td align="center"><a href ="/board/write">[글쓰기]</a></td> <!-- 실제 숫자 페이징 또는 글쓰기 버튼-->
+            <td align="center">
+                <% for(let i = start; i < end; i++) { %>
+                    <% if(i == page) { %>
+                        <b><%= i+1 %></b>
+                    <% } else { %>
+                            <a href="/board/list/<%=i%>"><%= i+1 %></a>
+                    <% } %>
+                <% } %>  
+            </td>
             <td width="33%">
                 <% if(next < totalPage) { %>
                 <a href = "/board/list/<%=next%>">[다음]</a>
