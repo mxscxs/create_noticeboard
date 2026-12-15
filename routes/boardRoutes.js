@@ -206,7 +206,7 @@ router.route('/comment/:idx')
     try {
         let sql = `insert into comment values(NULL, ${idx}, '${userid}', '${content}', now())`;
         await dbConn.query(sql);
-        return res.redirect('/board/view/${idx}?page=${page}'); //원래 글로 돌아가기
+        return res.redirect(`/board/view/${idx}?page=${page}`); //원래 글로 돌아가기
     } catch (err) {
         console.error('댓글 쓰기 오류:', err);
         return res.status(400).send('댓글 쓰기 오류');
@@ -214,7 +214,7 @@ router.route('/comment/:idx')
 });
 
 //댓글 삭제
-router.route('/comment/:commentidx')
+router.route('/comment/del/:commentidx')
 .post(async (req, res)=>{
     let commentidx = req.params.commentidx; //댓글 번호 
     let page = Number.parseInt(req.body.page, 10);
@@ -233,7 +233,7 @@ router.route('/comment/:commentidx')
         }
         let sql = `delete from comment where idx = ${commentidx}`;
         await dbConn.query(sql);
-        return res.redirect('/board/view/${check[0].board_idx}?page=${page}'); //원래 글로 돌아가기
+        return res.redirect(`/board/view/${check[0].board_idx}?page=${page}`); //원래 글로 돌아가기
     } catch(err) {
         console.error('댓글 삭제 오류:', err);
         return res.status(400).send('댓글 삭제 오류');

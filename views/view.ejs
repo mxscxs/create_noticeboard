@@ -50,5 +50,33 @@
                     </td>
                 </tr>
         </table>
+
+        <h2>댓글</h2>
+        <table>
+            <% for(let i = 0; i < comments.length; i++) {
+                let comment = comments[i]; %>
+            <tr>
+                <td><%= comment.userid %></td>
+                <td><%= comment.content %></td>
+                <td><%= comment.reg_date %></td>
+                <td>
+                    <% if(comment.userid == userid) { %>
+
+                    <form name="cdel" action="/board/comment/del/<%= comment.idx %>" method="post">
+                        <input type="hidden" name="page" value="<%= page %>">
+                        <input type="submit" value="삭제">
+                    </form>
+                    <% } %>
+                </td>
+            </tr>
+            <% } %>
+        </table>
+
+        <form name="comment" action="/board/comment/<%= row.idx %>" method="post">
+            <textarea name="content" rows="3" cols="40" placeholder="댓글 입력" required></textarea>
+            <input type="hidden" name="page" value="<%= page %>">
+            <input type="submit" value="댓글 등록">
+        </form>
+        </table>
 </body>
 </html>
