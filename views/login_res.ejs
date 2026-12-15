@@ -36,7 +36,7 @@
 
     <title>로그인</title>
 </head>
-<body>
+<body class="<% if(error) { %>fail<% } %>">
     <h1>로그인</h1>
     <% if(error) { %>
         <p><%= msg %></p>  
