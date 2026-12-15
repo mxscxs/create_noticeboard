@@ -94,4 +94,16 @@ router.route('/info')
     return res.status(200).send(`사용자 정보: ${userid} / ${name}`);
 });
 
+//로그아웃 라우팅
+router.route('/logout')
+.get((req, res)=>{
+    req.session.destroy((err)=>{ //로그아웃됨 (로그인 정보 지움)
+        if (err) {
+            console.error('로그아웃 오류:', err);
+            return res.status(400).send('로그아웃 오류');
+        }
+        return res.redirect('/'); //로그아웃-> 첫 화면으로 이동
+    });
+});
+
 module.exports = router;
